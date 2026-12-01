@@ -68,7 +68,7 @@ class BrregTests(unittest.TestCase):
     def test_pagination_dedup_and_prefix_filter(self):
         pages = [
             {"_embedded": {"enheter": [unit(str(i), f"F{i}") for i in range(100)]}, "page": {"totalPages": 2}},
-            {"_embedded": {"enheter": [unit("5", "dup")] + [unit(str(i), f"F{i}", code="68.100" if i == 120 else "47.710")
+            {"_embedded": {"enheter": [unit("5", "dup"), unit("999", "X AS KONKURSBO", form="KBO")] + [unit(str(i), f"F{i}", code="68.100" if i == 120 else "47.710")
                                                              for i in range(100, 150)]}, "page": {"totalPages": 2}},
         ]
         urls = []

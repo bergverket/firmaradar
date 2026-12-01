@@ -185,6 +185,9 @@ def search_companies(
             # The same unit can appear on two pages when many share a registration date.
             if nr in seen or _code_matches(code, exclude):
                 continue
+            # Bankruptcy estates (KBO) are separate units that the konkurs filter does not catch.
+            if not include_inactive and (e.get("organisasjonsform") or {}).get("kode") == "KBO":
+                continue
             if industries and not _code_matches(code, industries):
                 continue
             seen.add(nr)

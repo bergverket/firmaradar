@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Look up, audit and rank Norwegian businesses using open data from Brønnøysundregistrene. CLI, Python library and MCP server, no dependencies."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{name = "Bergverket (Fabian Berg, Viktor Mellberg)"}]
 keywords = ["brreg", "enhetsregisteret", "regnskapsregisteret", "norway", "open-data", "mcp", "lead-generation", "website-audit"]
 classifiers = [

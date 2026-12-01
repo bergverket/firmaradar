@@ -1,7 +1,7 @@
 # firmaradar
 
 **Look up, audit and rank Norwegian businesses using open public data.**
-A command line tool, a Python library and an MCP server. Pure Python 3.9+, no dependencies, no API keys.
+A command line tool, a Python library and an MCP server. Pure Python 3.10+, no dependencies, no API keys.
 
 [Norsk versjon](README.no.md)
 

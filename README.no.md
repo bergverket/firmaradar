@@ -1,7 +1,7 @@
 # firmaradar
 
 **Slå opp, sjekk og ranger norske bedrifter med åpne offentlige data.**
-Kommandolinjeverktøy, Python-bibliotek og MCP-server. Ren Python 3.9+, ingen pakker å installere, ingen API-nøkler.
+Kommandolinjeverktøy, Python-bibliotek og MCP-server. Ren Python 3.10+, ingen pakker å installere, ingen API-nøkler.
 
 [English version](README.md)
 
