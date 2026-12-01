@@ -1,0 +1,29 @@
+# Copy to .github/workflows/weekly-leads.yml in your own (private!) repository.
+# Runs every Monday and commits the week's leads to the branch `leads`.
+name: weekly-leads
+on:
+  schedule: [{cron: "0 6 * * 1"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install git+https://github.com/bergverket/firmaradar
+      - name: Previous list
+        run: curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/leads/leads.json" -o prev.json -H "Authorization: Bearer ${{ github.token }}" || echo '{}' > prev.json
+      - name: Find leads
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}  # optional
+        run: |
+          firmaradar prospect --municipality 1103,1108 --days 7 --established 300 \
+            --sender "Your Company" --out leads.csv --markdown README.md --json leads.json --merge prev.json
+      - name: Commit to branch leads
+        run: |
+          mkdir out && mv leads.csv leads.json README.md out/ && cd out
+          git init -q -b leads && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Leads $(date +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" leads

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "firmaradar": {
+      "command": "firmaradar-mcp"
+    }
+  }
+}

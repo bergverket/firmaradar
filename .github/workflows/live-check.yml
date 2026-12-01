@@ -1,0 +1,20 @@
+# Manual check against the real APIs (the unit tests never touch the network).
+name: live-check
+on: workflow_dispatch
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e .
+      - run: firmaradar lookup 923609016 --accounts
+      - run: firmaradar search --municipality 0301 --industry 47 --limit 5
+      - run: firmaradar audit example.com
+      - run: firmaradar prospect --municipality 0301 --days 14 --limit 30 --out leads.csv --markdown leads.md
+      - run: cat leads.md
+      - run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"lookup_company","arguments":{"orgnr":"923609016"}}}' \
+            | firmaradar-mcp

@@ -1,0 +1,19 @@
+{
+  "name": "accountant",
+  "description": "Example: an accounting firm looking for newly registered limited companies (AS) in services.",
+  "industries": [
+    {"prefix": "62", "label": "IT", "points": 25},
+    {"prefix": "70.2", "label": "Consulting", "points": 25},
+    {"prefix": "71", "label": "Architecture/engineering", "points": 20},
+    {"prefix": "43", "label": "Construction trades", "points": 20},
+    {"prefix": "64.2", "label": "Holding company", "points": -100}
+  ],
+  "signals": {
+    "new_company": 30,
+    "employees_2_50": 15,
+    "revenue_1m_50m": 10,
+    "likely_chain": -20
+  },
+  "platforms": {},
+  "pitch": "Hei! {observation}. Vi er {sender}, og hjelper nye AS med regnskap og årsoppgjør. Passer det med en kort prat?"
+}

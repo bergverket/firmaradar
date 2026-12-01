@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+leads-*.csv
+leads*.json
+leads*.md
